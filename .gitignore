@@ -1,0 +1,30 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+local.properties
+
+# Android / Gradle
+.gradle/
+**/build/
+.cxx/
+.externalNativeBuild/
+
+# Rust
+target/
+Cargo.lock
+
+# Frontend
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
