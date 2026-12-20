@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zseeker0.github.io/ZLink/protocol/schema.json",
+  "title": "ZLink message envelope",
+  "description": "Versioned control message envelope. Event-specific payload schemas will be added with each feature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "session_id", "sequence", "type", "payload"],
+  "properties": {
+    "protocol": { "type": "integer", "const": 1 },
+    "session_id": { "type": "string", "minLength": 16, "maxLength": 128 },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "mouse.move", "mouse.button", "mouse.scroll",
+        "keyboard.down", "keyboard.up", "keyboard.text",
+        "media.command", "presentation.command",
+        "connection.ping", "connection.pong"
+      ]
+    },
+    "payload": { "type": "object" }
+  }
+}
